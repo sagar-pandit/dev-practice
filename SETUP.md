@@ -130,6 +130,7 @@ All are free for personal use.
 12. **Azure tools:** installed Azure CLI 2.94.1 and azd 1.41.0. Verified both. Nothing deployed.
 13. **Git repo:** created `C:\dev\repo` with `git init`. Added `.gitignore` (commit `914c5d2`). Moved `crud.sql` to `C:\dev\repo\db\` and committed it (commit `436fff7`).
 14. **GitHub:** created private repo `sagar-pandit/dev-practice`. Added it as `origin` and pushed `main`.
+15. **Line endings:** added `.gitattributes` and `.editorconfig` so every text file uses LF. Converted `.gitignore` and `db/crud.sql` from CRLF to LF (see issue R).
 
 ## 5. Issues and fixes
 
@@ -145,14 +146,18 @@ All are free for personal use.
 | M | `git config --global user.name` prints nothing | Identity never set | Set `user.name` and `user.email` with your own details. |
 | N | "No subscriptions found" after an Azure sign-in | Probably `az login`, using an account with no Azure subscription | Harmless for local work. Create a subscription before the Azure step, and check its cost terms first. |
 | O | `crud.sql` lost its connection after moving the file | Connections are tied to the file path | Reconnect from the status bar. |
+| R | `LF will be replaced by CRLF` warning from Git | Git for Windows sets `core.autocrlf=true`, which expects CRLF on disk, but some files used LF | Added `.gitattributes` and `.editorconfig` (section 6). If a tool generates CRLF files, Git may print `CRLF will be replaced by LF`. That is harmless. |
 
 ## 6. Git
 
 Repo location: `C:\dev\repo`. Remote: `origin` at `https://github.com/sagar-pandit/dev-practice.git`. Branch: `main`.
 
-Committed so far:
-- `.gitignore`
-- `db/crud.sql`
+Files in the repo:
+- `.gitignore`: keeps secrets and build output out of Git
+- `.gitattributes`: makes Git use LF line endings
+- `.editorconfig`: makes VS Code save files with LF (needs the EditorConfig extension)
+- `SETUP.md` and `SQL-SETUP.md`: these guides
+- `db/crud.sql`: the sample SQL script
 
 Keep this file and `SQL-SETUP.md` at the repo root.
 
@@ -191,6 +196,25 @@ Thumbs.db
 
 Do not ignore `.vscode/`. `launch.json` and `tasks.json` should be committed.
 
+`.gitattributes` contents:
+
+```
+# Use LF line endings for all text files, in Git and on disk
+* text=auto eol=lf
+```
+
+`.editorconfig` contents:
+
+```
+root = true
+
+# Match .gitattributes: save files with LF line endings
+[*]
+end_of_line = lf
+```
+
+To check line endings, run `git ls-files --eol`. Every text file should show `i/lf` and `w/lf`.
+
 Commands for normal work:
 
 ```powershell
@@ -225,7 +249,8 @@ Practices:
 - [x] All required tools installed and verified (sections 1 and 2).
 - [x] Git repo initialized in `C:\dev\repo`, with `.gitignore` and the SQL script committed.
 - [x] Private GitHub repo created and pushed.
-- [ ] Commit and push `SETUP.md` and `SQL-SETUP.md`.
+- [x] Setup guides and line-ending rules committed.
+- [ ] Merge `docs/setup-guides` into `main` and push to GitHub.
 - [ ] Check that `C:\dev\repo` is trusted in VS Code.
 - [ ] Test the SQL backup (see `SQL-SETUP.md`).
 - [ ] Create the sample .NET Web API (`dotnet new webapi`).
