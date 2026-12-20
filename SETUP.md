@@ -141,7 +141,7 @@ All are free for personal use.
 | C | Checks ran in Windows PowerShell 5.1 by mistake | 5.1 is the default on Windows | Use PowerShell 7 (`pwsh`). Ignore the ISE and x86 entries. |
 | G | VS Code "Restricted Mode" banner | Workspace trust | Trust your project folder, then restart VS Code. Debugging and tasks are blocked in Restricted Mode. |
 | J | `url.parse()` DeprecationWarning during extension install | VS Code's installer uses an old Node API | Harmless. Ignore. |
-| K | `code` not recognized in a new terminal | VS Code CLI not on PATH | Ctrl+Shift+P, then "Shell Command: Install 'code' command in PATH". |
+| K | `code` not recognized in a new terminal | VS Code CLI not on PATH | Open a new terminal first. If it still fails, run the VS Code installer again and tick **Add to PATH**. |
 | L | `Get-Command msedge` prints nothing | Edge is not on PATH | Use `Test-Path` on the full path of `msedge.exe`. |
 | M | `git config --global user.name` prints nothing | Identity never set | Set `user.name` and `user.email` with your own details. |
 | N | "No subscriptions found" after an Azure sign-in | Probably `az login`, using an account with no Azure subscription | Harmless for local work. Create a subscription before the Azure step, and check its cost terms first. |
@@ -233,16 +233,22 @@ Practices:
 
 ## 7. Rebuild on a new laptop
 
-1. Install the tools in section 1 from top to bottom. Open a new PowerShell 7 window after the installs.
-2. Run the check block in section 2.
-3. Install the extensions in section 3.
-4. Set the Git identity (section 1, row 14) and sign in to GitHub (section 6).
-5. Clone the repo:
+The row numbers are from the table in section 1.
+
+1. Install PowerShell 7, VS Code, the .NET SDK, Node.js, Git, GitHub CLI, Azure CLI and azd (rows 1 to 5, 13, 15 and 16).
+2. Close the window and open a new **PowerShell 7** window. `npm` and `dotnet` are not available until you do.
+3. Install the Angular CLI and `dotnet-ef`, and trust the HTTPS certificate (rows 6, 11 and 12).
+4. Install WSL2 from an administrator window, then restart Windows (row 7).
+5. Install Docker Desktop and start it (row 8). Turn on "Start Docker Desktop when you sign in to your computer" under Settings > General.
+6. Set the Git identity (row 14) and sign in to GitHub (section 6).
+7. Install the extensions in section 3.
+8. Open a new PowerShell 7 window and run the check block in section 2.
+9. Clone the repo:
    ```powershell
    git clone https://github.com/sagar-pandit/dev-practice.git C:\dev\repo
    ```
-6. Open `C:\dev\repo` in VS Code and trust the folder.
-7. Follow `SQL-SETUP.md` to create the SQL Server container. The database itself is not in Git, so run `db/crud.sql` or restore a backup.
+10. Open `C:\dev\repo` in VS Code and trust the folder.
+11. Follow `SQL-SETUP.md` to create the SQL Server container. The database itself is not in Git, so run `db/crud.sql` or restore a backup.
 
 ## 8. Open items
 
@@ -252,7 +258,9 @@ Practices:
 - [x] Setup guides and line-ending rules committed.
 - [ ] Merge `docs/setup-guides` into `main` and push to GitHub.
 - [ ] Check that `C:\dev\repo` is trusted in VS Code.
-- [ ] Test the SQL backup (see `SQL-SETUP.md`).
+- [ ] Turn on "Start Docker Desktop when you sign in to your computer", so the SQL container comes back after a reboot.
+- [ ] Recreate the SQL container so its port is limited to this laptop (`SQL-SETUP.md`, issue S).
+- [ ] Test the SQL backup and restore (see `SQL-SETUP.md`).
 - [ ] Create the sample .NET Web API (`dotnet new webapi`).
 - [ ] Create the Angular app (`ng new`), then add ESLint to it (`ng add angular-eslint`).
 - [ ] Write `.vscode/launch.json` (compound: API + browser debug) and `.vscode/tasks.json`.
@@ -260,4 +268,3 @@ Practices:
 - [ ] Azure step, when you're ready: create a subscription, `az login`, `azd auth login`, decide Azure SQL vs. container, and install Bicep (`az bicep install`). No deploy until you confirm.
 - [ ] Optional: uninstall the retired Azure Account extension (`code --uninstall-extension ms-vscode.azure-account`).
 - [ ] Optional: GitLens.
-- [ ] Optional: Docker Desktop starts at sign-in.
