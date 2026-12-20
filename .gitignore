@@ -1,0 +1,21 @@
+# secrets: never commit
+.env
+.env.*
+*.pfx
+*.user
+secrets.json
+
+# .NET build output
+bin/
+obj/
+.vs/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Logs and OS junk
+*.log
+Thumbs.db
+.DS_Store
