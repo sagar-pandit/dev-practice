@@ -1,0 +1,5 @@
+root = true
+
+# Match .gitattributes: save files with LF line endings
+[*]
+end_of_line = lf
