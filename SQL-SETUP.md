@@ -102,7 +102,7 @@ docker inspect -f "{{.HostConfig.RestartPolicy.Name}}" sql2025
 |-------|-------|
 | Profile Name | `Local SQL 2025` |
 | Input type | Parameters |
-| Server name | `localhost` |
+| Server name | `127.0.0.1` (not `localhost`, which can fail when the port is limited to this laptop) |
 | Port | `1433` |
 | Trust server certificate | Checked (self-signed certificate, local only) |
 | Authentication type | SQL Login |
@@ -114,7 +114,7 @@ docker inspect -f "{{.HostConfig.RestartPolicy.Name}}" sql2025
 
 **Checkpoint:** `Local SQL 2025` shows connected in the SQL Server panel. Expanding it shows `master`, `model`, `msdb`, and `tempdb`.
 
-**Reconnecting:** after a VS Code restart, or after moving a `.sql` file, the status bar may show **Connect to MSSQL**. Click it, choose `Local SQL 2025`, and enter the password. The status bar should then show `localhost` and the database name.
+**Reconnecting:** after a VS Code restart, or after moving a `.sql` file, the status bar may show **Connect to MSSQL**. Click it, choose `Local SQL 2025`, and enter the password. The status bar should then show `127.0.0.1` and the database name.
 
 **Trust server certificate:** check it only for this local container. Never check it for a remote server.
 
