@@ -22,7 +22,7 @@ Never store the SA password in this file, in the repo, or in a commit message.
 | Password | Windows Credential Manager, target `sql-local-sa`, user `sa` |
 | VS Code profile | `Local SQL 2025` |
 | Sample database | `SampleDb`, table `dbo.Customers` |
-| Script | `C:\dev\repo\db\crud.sql` (committed as `436fff7`) |
+| Script | `C:\dev\repo\dev-practice\db\crud.sql` (committed as `436fff7`) |
 | Extension | SQL Server (mssql), `ms-mssql.mssql` |
 
 Install the extension if it is missing:
@@ -120,7 +120,7 @@ docker inspect -f "{{.HostConfig.RestartPolicy.Name}}" sql2025
 
 ## 5. CRUD script
 
-File: `C:\dev\repo\db\crud.sql`. Connect the file to `Local SQL 2025` in the status bar. Run the whole file with **Ctrl+Shift+E**, or select a block and run only that.
+File: `C:\dev\repo\dev-practice\db\crud.sql`. Connect the file to `Local SQL 2025` in the status bar. Run the whole file with **Ctrl+Shift+E**, or select a block and run only that.
 
 ```sql
 -- Step 1: create the sample database (run once)
