@@ -256,7 +256,7 @@ The row numbers are from the table in section 1.
 - [x] Git repo initialized in `C:\dev\repo`, with `.gitignore` and the SQL script committed.
 - [x] Private GitHub repo created and pushed.
 - [x] Setup guides and line-ending rules committed.
-- [ ] Merge `docs/setup-guides` into `main` and push to GitHub.
+- [x] Setup guides merged into `main` and pushed to GitHub.
 - [ ] Check that `C:\dev\repo` is trusted in VS Code.
 - [ ] Turn on "Start Docker Desktop when you sign in to your computer", so the SQL container comes back after a reboot.
 - [ ] Recreate the SQL container so its port is limited to this laptop (`SQL-SETUP.md`, issue S).
